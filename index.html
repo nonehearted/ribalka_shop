@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FISH COUTURE | ОФИЦИАЛЬНЫЙ МАГАЗИН</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="loader">
+    <span>ЗАГРУЗКА...</span>
+</div>
+
+<div id="toast"></div>
+
+<div class="running-line">
+    <div class="running-line-content">
+        <span>НОВАЯ КОЛЛЕКЦИЯ 2026</span>
+        <span>★</span>
+        <span>БЕСПЛАТНАЯ ДОСТАВКА ОТ 5000₽</span>
+        <span>★</span>
+        <span>ЭКСКЛЮЗИВНЫЙ ДИЗАЙН</span>
+        <span>★</span>
+        <span>ГАРАНТИЯ 2 ГОДА</span>
+        <span>★</span>
+        <span>НОВАЯ КОЛЛЕКЦИЯ 2026</span>
+        <span>★</span>
+        <span>БЕСПЛАТНАЯ ДОСТАВКА ОТ 5000₽</span>
+        <span>★</span>
+        <span>ЭКСКЛЮЗИВНЫЙ ДИЗАЙН</span>
+        <span>★</span>
+        <span>ГАРАНТИЯ 2 ГОДА</span>
+        <span>★</span>
+    </div>
+</div>
+
+<div id="quickViewModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeQuickView()">×</span>
+        <div class="modal-grid">
+            <div class="modal-image" id="modal-image"></div>
+            <div class="modal-info">
+                <h2 id="modal-name">Название</h2>
+                <p id="modal-desc">Описание</p>
+                <h3 id="modal-price">0 РУБ</h3>
+                <div class="modal-specs">
+                    <div class="spec-item">
+                        <span>МАТЕРИАЛ</span>
+                        <span id="modal-mat">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>ВЕС</span>
+                        <span id="modal-weight">-</span>
+                    </div>
+                </div>
+                <div class="modal-controls">
+                    <button class="btn-bal" onclick="addToCartFromModal()"><span>ДОБАВИТЬ В КОРЗИНУ</span></button>
+                    <button class="btn-bal" onclick="addToFavFromModal()"><span>♥</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <div class="logo" onclick="showPage('home')">КАРАСЬ.</div>
+    
+    <div class="burger-menu" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="nav-items" id="nav-items">
+        <div class="nav-link" onclick="showPage('home'); closeMenu()">ГЛАВНАЯ</div>
+        <div class="nav-link" onclick="showPage('catalog'); closeMenu()">КОЛЛЕКЦИИ</div>
+        <div class="nav-link" onclick="showPage('about'); closeMenu()">МАНИФЕСТ</div>
+        <div class="nav-link" onclick="showPage('contacts'); closeMenu()">КОНТАКТЫ</div>
+        <div class="nav-link" onclick="showPage('favorites'); closeMenu()">
+            ИЗБР (<span id="fav-count">0</span>)
+        </div>
+        <div class="nav-link" onclick="showPage('cart'); closeMenu()">
+            КОРЗИНА (<span id="cart-count">0</span>)
+        </div>
+    </div>
+</nav>
+
+<main id="content">
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1 class="glitch">
+                <span class="hero-line">БЕЛЫЙ</span>
+                <span class="hero-line">КАРАСЬ</span>
+            </h1>
+            <button class="btn-bal" onclick="showPage('catalog')">
+                <span>НАЧАТЬ РЫБАЛКУ</span>
+            </button>
+        </div>
+    </section>
+
+    <section id="catalog" class="page">
+        <h2 class="massive-title">ТОВАРЫ</h2>
+        
+        <div class="search-container">
+            <input 
+                type="text" 
+                class="search-input" 
+                id="search-input" 
+                placeholder="ПОИСК ТОВАРОВ..." 
+                oninput="searchProducts()"
+            >
+            <select class="sort-select" id="sort-select" onchange="sortProducts()">
+                <option value="default">СОРТИРОВКА</option>
+                <option value="price-asc">ЦЕНА: ПО ВОЗРАСТАНИЮ</option>
+                <option value="price-desc">ЦЕНА: ПО УБЫВАНИЮ</option>
+                <option value="name">ПО НАЗВАНИЮ</option>
+            </select>
+        </div>
+        
+        <div class="filter-container" id="category-filters"></div>
+        <div class="grid" id="product-list"></div>
+    </section>
+
+    <section id="about" class="page">
+        <div class="manifesto-container">
+            <h2 class="massive-title">О<br>НАС</h2>
+            <div class="manifesto-grid">
+                <div class="manifesto-col">
+                    <span class="index">01</span>
+                    <p>
+                        МЫ ПРЕРЫВАЕМ МОЛЧАНИЕ. ТРАДИЦИОННАЯ РЫБАЛКА МЕРТВА. 
+                        FISH COUTURE — ЭТО ОТВЕТ НА ЗАПРОС НОВОГО ПОКОЛЕНИЯ.
+                    </p>
+                </div>
+                <div class="manifesto-col">
+                    <span class="index">02</span>
+                    <p>
+                        НАШИ СНАСТИ — ЭТО ОБЪЕКТЫ ИСКУССТВА. МЫ УБРАЛИ ЦВЕТ, 
+                        ЧТОБЫ ВЫ ВИДЕЛИ ФОРМУ. МЫ УБРАЛИ ЛИШНЕЕ.
+                    </p>
+                </div>
+                <div class="manifesto-col">
+                    <span class="index">03</span>
+                    <p>
+                        ЭТО РЫБАЛКА В СТИЛЕ НУАР. ЭТО ТВОЙ ЛИЧНЫЙ ВЫЗОВ ОКЕАНУ. 
+                        КАЖДЫЙ УЗЕЛ — ЭТО ДИЗАЙН-РЕШЕНИЕ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="page">
+        <h2 class="massive-title">ИНФОРМАЦИЯ</h2>
+        <div class="contact-grid-modern">
+            <div class="contact-item">
+                <label>МЕСТО</label>
+                <p>г. Москва, ул Расплетина, д. 12, п. 3,эт. 5</p>
+            </div>
+            <div class="contact-item">
+                <label>АДРЕС</label>
+                <p>WHITEFISH@VOID.COM</p>
+            </div>
+            <div class="contact-item">
+                <label>СОЦ СЕТИ</label>
+                <p>@YALLED21</p>
+            </div>
+            <div class="contact-item">
+                <label>ТЕЛЕФОН</label>
+                <p>+7 977 188 65 25</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="favorites" class="page">
+        <h2 class="massive-title">ИЗБРАННОЕ</h2>
+        <div id="fav-items" class="list-container"></div>
+    </section>
+
+    <section id="cart" class="page">
+        <h2 class="massive-title">КОРЗИНА</h2>
+        <div id="cart-items" class="list-container"></div>
+        <div class="cart-total">
+            <h3>ИТОГО: <span id="total-price">0</span> РУБ</h3>
+            <button class="btn-bal" onclick="showPage('checkout')">
+                <span>ОФОРМИТЬ ЗАКАЗ</span>
+            </button>
+        </div>
+    </section>
+
+    <section id="checkout" class="page">
+        <h2 class="massive-title">ДОСТАВКА</h2>
+        <form class="checkout-form" onsubmit="event.preventDefault(); alert('ЗАКАЗ ПРИНЯТ');">
+            <input type="text" placeholder="ПОЛНОЕ ИМЯ">
+            <input type="text" placeholder="АДРЕС ДОСТАВКИ">
+            <input type="email" placeholder="ЭЛЕКТРОННАЯ ПОЧТА">
+            <button type="submit" class="btn-bal"><span>ПОДТВЕРДИТЬ ЗАКАЗ</span></button>
+        </form>
+    </section>
+
+    <section id="product-page" class="page">
+        <div class="product-detail-wrapper">
+            <div class="detail-image">
+                <div class="img-placeholder large"></div>
+            </div>
+            <div class="detail-info">
+                <h2 id="detail-name">НАЗВАНИЕ</h2>
+                <p id="detail-desc">ОПИСАНИЕ</p>
+                <div class="detail-specs">
+                    <div class="spec-item">
+                        <span>МАТЕРИАЛ</span>
+                        <span id="spec-mat">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span>ВЕС</span>
+                        <span id="spec-weight">-</span>
+                    </div>
+                </div>
+                <h3 id="detail-price">0 РУБ</h3>
+                <div class="detail-controls">
+                    <button id="detail-add-btn" class="btn-bal">
+                        <span>ДОБАВИТЬ В КОРЗИНУ</span>
+                    </button>
+                    <button class="btn-bal" onclick="showPage('catalog')">
+                        <span>НАЗАД</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
